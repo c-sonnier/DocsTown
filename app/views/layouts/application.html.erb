@@ -9,6 +9,32 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <% og_title = content_for(:title) || "DocsTown — Crowdsourced Documentation, Powered by LLMs" %>
+    <% og_description = "Three AIs write the docs. The community picks the best one. The PR submits itself. Open source documentation has never been this easy." %>
+    <% og_base = "#{request.protocol}#{request.host_with_port}" %>
+    <meta name="description" content="<%= og_description %>">
+    <meta property="og:site_name" content="DocsTown">
+    <meta property="og:title" content="<%= og_title %>">
+    <meta property="og:description" content="<%= og_description %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:type" content="<%= content_for?(:landing_page) ? "video.other" : "website" %>">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="<%= og_base %>/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DocsTown — Docs are broken. Let's fix them.">
+    <% if content_for?(:landing_page) %>
+      <meta property="og:video" content="<%= og_base %>/og-video.mp4">
+      <meta property="og:video:secure_url" content="<%= og_base %>/og-video.mp4">
+      <meta property="og:video:type" content="video/mp4">
+      <meta property="og:video:width" content="1200">
+      <meta property="og:video:height" content="630">
+    <% end %>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= og_title %>">
+    <meta name="twitter:description" content="<%= og_description %>">
+    <meta name="twitter:image" content="<%= og_base %>/og-image.png">
+
     <%= yield :head %>
 
     <link rel="icon" href="/icon.png" type="image/png">
